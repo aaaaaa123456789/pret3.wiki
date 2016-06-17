@@ -192,6 +192,15 @@ If, for any reason, it is desired to also output the amount of pointers read, th
 
 The first line initializes `$count` to 0. The following line begins a loop while `$` is true, that is to say, while it still contains data. Within the loop, the first two lines are the same as in the previous case (read a pointer and output it), and the following one increments the `$count` variable by 1. Finally, after the loop ends (`::`), the amount of pointers is output.
 
+An alternative to this is to read the pointers into an array, like so:
+
+    $pointers : multi:4 checkptr:1
+    $count $pointers length:0
+    .4byte $pointers
+    @$+count pointers written
+
+The first line reads the whole input into an array of 32-bit integers (which will fail if the input isn't a multiple of 4 bytes) and ensures that all of those values are valid pointers. The second line obtains the amount of pointers in the array. The third line prints the pointers, and the fourth line prints the count. Unlike the previous scripts, this script will print all of the pointers in the same line, separated by commas (instead of one per line).
+
 #### Example 2: text dumper
 
 The following script will dump all text strings within an incbin.
