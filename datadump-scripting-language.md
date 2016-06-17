@@ -150,8 +150,8 @@ These transforms manipulate data; therefore, they cannot be applied to integer v
 **item**: returns the item in the Nth position (first item: 0), where N is the parameter. Can only be applied to arrays, gives an error for other types.  
 **append**: can only be applied to array values (applying it to other types results in an error). Returns a new array with the integer corresponding to the parameter added at the end of it.  
 **prepend**: can only be applied to array values (applying it to other types results in an error). Returns a new array with the integer corresponding to the parameter added at the beginning of it.  
-**rotate**: can only be applied to array values (applying it to other types results in an error). Returns a new array with the first N items (where N is the parameter) removed and reinserted at the end, rotating the array. Negative parameters make this transform behave like `rotateback` with a positive parameter; excessively large parameters are reduced modulo the length of the array.  
-**rotateback**: can only be applied to array values (applying it to other types results in an error). Returns a new array with the last N items (where N is the parameter) removed and reinserted at the beginning, rotating the array backwards. Negative parameters make this transform behave like `rotate` with a positive parameter; excessively large parameters are reduced modulo the length of the array.  
+**rotate**: can only be applied to array or data values (applying it to other types results in an error). Returns a new value with the first N items (where N is the parameter) removed and reinserted at the end, rotating the value. ("Items" refer to elements for array-type values, or bytes for data-type values.) Negative parameters make this transform behave like `rotateback` with a positive parameter; excessively large parameters are reduced modulo the length of the value.  
+**rotateback**: is identical to `rotate`, but rotates in the opposite direction. 
 **byteswhile**: can only be applied to data values (applying it to other types results in an error), returns the length of the longest initial segment where all bytes are equal to the parameter (for instance, for a data of `01 01 01 02 03 02 01 00` and a parameter of 1, it will return 3, since it begins with three `0x01` bytes). If the parameter doesn't match the first byte of the data, it returns 0. The parameter must be between -128 and 255.  
 **bytesuntil**: similar to the previous one, but it returns the length of the longest initial segment where all bytes are NOT equal to the parameter. If the first byte is equal to the parameter, it will return 0; if the parameter byte is not found at all within the data, it will return the data's length in bytes.  
 **length**: returns the length of the value, in units specified by the parameter. If the parameter is 1, 2 or 4, the length is returned in bytes, halfwords or words respectively; an error is raised if the length is not divisible by the parameter. If the parameter is 0, the length is returned in number of items for non-text values, or in converted length (that is, length after parsing) for text values. Any value for the parameter other than 0, 1, 2 or 4 raises an error.
@@ -204,7 +204,7 @@ The first line counts how many bytes there are until the first `0xff` byte, adds
 
 Again, since this script will be repeatedly executed until no data is left, this will print all strings.
 
-If the `.string` macro accepts an argument to indicate the padding size, this can be calculated as well:
+If the `.string` macro accepts an argument to indicate the padding size (assuming that this padding is done with `0xff` bytes), this can be calculated as well:
 
     $text_length $ bytesuntil:0xff checkmax:999
     $padded_length $ skip:$text_length byteswhile:0xff add:$text_length
