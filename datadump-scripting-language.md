@@ -1,1 +1,1 @@
-Relocated to the repo - see [the script.md file](datadump/script.md) in the datadump directory.
+Relocated to the repo - see [the script.md file](https://github.com/TwitchPlaysPokemon/pret3/blob/master/datadump/script.md) in the datadump directory.
